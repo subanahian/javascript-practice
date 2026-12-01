@@ -675,7 +675,6 @@ function partition(s) {
 console.log(partition("aab"));
 // [["a","a","b"], ["aa","b"]]
 
-
 //prob-25
 function partition(s) {
   let result = [];
@@ -766,7 +765,7 @@ function findMedianSortedArrays(a, b) {
   return (merged[mid - 1] + merged[mid]) / 2;
 }
 
-console.log(findMedianSortedArrays([1, 3], [2])); 
+console.log(findMedianSortedArrays([1, 3], [2]));
 // 2
 
 console.log(findMedianSortedArrays([1, 2], [3, 4]));
@@ -798,7 +797,7 @@ function findMedianSortedArrays(a, b) {
   return (merged[mid - 1] + merged[mid]) / 2;
 }
 
-console.log(findMedianSortedArrays([1, 3], [2])); 
+console.log(findMedianSortedArrays([1, 3], [2]));
 // 2
 
 console.log(findMedianSortedArrays([1, 2], [3, 4]));
@@ -809,10 +808,7 @@ function minPathSum(grid) {
   let rows = grid.length;
   let cols = grid[0].length;
 
-  let dp = Array.from(
-    { length: rows },
-    () => Array(cols).fill(0)
-  );
+  let dp = Array.from({ length: rows }, () => Array(cols).fill(0));
 
   dp[0][0] = grid[0][0];
 
@@ -826,16 +822,73 @@ function minPathSum(grid) {
 
   for (let i = 1; i < rows; i++) {
     for (let j = 1; j < cols; j++) {
-      dp[i][j] = grid[i][j] +
-        Math.min(dp[i - 1][j], dp[i][j - 1]);
+      dp[i][j] = grid[i][j] + Math.min(dp[i - 1][j], dp[i][j - 1]);
     }
   }
 
   return dp[rows - 1][cols - 1];
 }
 
-console.log(minPathSum([
-  [1, 3, 1],
-  [1, 5, 1],
-  [4, 2, 1]
-])); // 7
+console.log(
+  minPathSum([
+    [1, 3, 1],
+    [1, 5, 1],
+    [4, 2, 1],
+  ]),
+); // 7
+
+prob - 29;
+class TrieNode {
+  constructor() {
+    this.children = {};
+    this.isEnd = false;
+  }
+}
+
+class Trie {
+  constructor() {
+    this.root = new TrieNode();
+  }
+
+  insert(word) {
+    let node = this.root;
+
+    for (let char of word) {
+      if (!node.children[char]) {
+        node.children[char] = new TrieNode();
+      }
+
+      node = node.children[char];
+    }
+
+    node.isEnd = true;
+  }
+
+  search(word) {
+    let node = this.findNode(word);
+    return node !== null && node.isEnd;
+  }
+
+  startsWith(prefix) {
+    return this.findNode(prefix) !== null;
+  }
+
+  findNode(str) {
+    let node = this.root;
+
+    for (let char of str) {
+      if (!node.children[char]) return null;
+      node = node.children[char];
+    }
+
+    return node;
+  }
+}
+
+let trie = new Trie();
+
+trie.insert("apple");
+
+console.log(trie.search("apple")); // true
+console.log(trie.search("app")); // false
+console.log(trie.startsWith("app")); // true
