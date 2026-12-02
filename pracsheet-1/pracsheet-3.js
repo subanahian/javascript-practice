@@ -892,3 +892,25 @@ trie.insert("apple");
 console.log(trie.search("apple")); // true
 console.log(trie.search("app")); // false
 console.log(trie.startsWith("app")); // true
+
+//prob-30
+function groupBy(arr, key) {
+  return arr.reduce((result, item) => {
+    let value = item[key];
+
+    if (!result[value]) {
+      result[value] = [];
+    }
+
+    result[value].push(item);
+    return result;
+  }, {});
+}
+
+let users = [
+  { name: "A", role: "admin" },
+  { name: "B", role: "user" },
+  { name: "C", role: "admin" },
+];
+
+console.log(groupBy(users, "role"));
