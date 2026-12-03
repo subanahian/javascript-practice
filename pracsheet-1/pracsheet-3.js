@@ -914,3 +914,19 @@ let users = [
 ];
 
 console.log(groupBy(users, "role"));
+
+//prob-31
+
+function pipe(...functions) {
+  return function (value) {
+    return functions.reduce((result, fn) => fn(result), value);
+  };
+}
+
+const add = (x) => x + 5;
+const multiply = (x) => x * 2;
+const subtract = (x) => x - 3;
+
+const calculate = pipe(add, multiply, subtract);
+
+console.log(calculate(10)); // 27
