@@ -930,3 +930,25 @@ const subtract = (x) => x - 3;
 const calculate = pipe(add, multiply, subtract);
 
 console.log(calculate(10)); // 27
+
+//prob-32
+function groupBy(arr, key) {
+  return arr.reduce((result, item) => {
+    let value = item[key];
+
+    if (!result[value]) {
+      result[value] = [];
+    }
+
+    result[value].push(item);
+    return result;
+  }, {});
+}
+
+let users = [
+  { name: "A", role: "admin" },
+  { name: "B", role: "user" },
+  { name: "C", role: "admin" },
+];
+
+console.log(groupBy(users, "role"));
