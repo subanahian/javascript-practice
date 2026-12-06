@@ -952,3 +952,20 @@ let users = [
 ];
 
 console.log(groupBy(users, "role"));
+
+//prob-33
+function compose(...functions) {
+  return function (value) {
+    return functions.reduceRight(
+      (result, fn) => fn(result),
+      value
+    );
+  };
+}
+
+const double = x => x * 2;
+const addTen = x => x + 10;
+
+const calculate = compose(double, addTen);
+
+console.log(calculate(5)); // 30
