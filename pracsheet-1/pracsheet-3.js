@@ -1017,3 +1017,27 @@ function topKFrequent(nums, k) {
 
 console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
 // [1,2]
+
+//prob-34
+function debounce(fn, delay) {
+  let timer;
+
+  return function (...args) {
+    let context = this;
+
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      fn.apply(context, args);
+    }, delay);
+  };
+}
+
+const search = debounce((value) => {
+  console.log("Searching:", value);
+}, 500);
+
+search("Java");
+search("JavaScript");
+
+// Searching: JavaScript
