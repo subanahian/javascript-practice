@@ -1041,3 +1041,39 @@ search("Java");
 search("JavaScript");
 
 // Searching: JavaScript
+
+//prob-36
+function myPromiseAny(promises) {
+  return new Promise((resolve, reject) => {
+    let errors = [];
+    let rejected = 0;
+
+    if (promises.length === 0) {
+      reject(new AggregateError([], "All promises were rejected"));
+      return;
+    }
+
+    promises.forEach((promise, index) => {
+      Promise.resolve(promise)
+        .then(resolve)
+        .catch(error => {
+          errors[index] = error;
+          rejected++;
+
+          if (rejected === promises.length) {
+            reject(
+              new AggregateError(errors, "All promises were rejected")
+            );
+          }
+        });
+    });
+  });
+}
+
+myPromiseAny([
+  Promise.reject("Error 1"),
+  Promise.resolve("Success"),
+  Promise.reject("Error 2")
+]).then(console.log);
+
+// Success
