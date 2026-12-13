@@ -1056,14 +1056,12 @@ function myPromiseAny(promises) {
     promises.forEach((promise, index) => {
       Promise.resolve(promise)
         .then(resolve)
-        .catch(error => {
+        .catch((error) => {
           errors[index] = error;
           rejected++;
 
           if (rejected === promises.length) {
-            reject(
-              new AggregateError(errors, "All promises were rejected")
-            );
+            reject(new AggregateError(errors, "All promises were rejected"));
           }
         });
     });
@@ -1073,7 +1071,24 @@ function myPromiseAny(promises) {
 myPromiseAny([
   Promise.reject("Error 1"),
   Promise.resolve("Success"),
-  Promise.reject("Error 2")
+  Promise.reject("Error 2"),
 ]).then(console.log);
 
 // Success
+
+//prob-36
+function topKFrequent(nums, k) {
+  let frequency = new Map();
+
+  for (let num of nums) {
+    frequency.set(num, (frequency.get(num) || 0) + 1);
+  }
+
+  return [...frequency.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, k)
+    .map((item) => item[0]);
+}
+
+console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
+// [1,2]
