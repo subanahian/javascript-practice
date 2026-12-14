@@ -1042,7 +1042,7 @@ search("JavaScript");
 
 // Searching: JavaScript
 
-//prob-36
+//prob-35
 function myPromiseAny(promises) {
   return new Promise((resolve, reject) => {
     let errors = [];
@@ -1092,3 +1092,25 @@ function topKFrequent(nums, k) {
 
 console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
 // [1,2]
+
+//prob-37
+function groupBy(arr, key) {
+  return arr.reduce((result, item) => {
+    let value = item[key];
+
+    if (!result[value]) {
+      result[value] = [];
+    }
+
+    result[value].push(item);
+    return result;
+  }, {});
+}
+
+let users = [
+  { name: "A", role: "admin" },
+  { name: "B", role: "user" },
+  { name: "C", role: "admin" },
+];
+
+console.log(groupBy(users, "role"));
