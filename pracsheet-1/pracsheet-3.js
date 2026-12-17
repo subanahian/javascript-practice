@@ -1157,3 +1157,22 @@ search("Java");
 search("JavaScript");
 
 // Searching: JavaScript
+
+prob - 38;
+function deepFlatten(arr) {
+  let result = [];
+
+  for (let item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...deepFlatten(item));
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+
+console.log(deepFlatten([1, [2, [3, [4]], 5]]));
+
+// [1, 2, 3, 4, 5]
