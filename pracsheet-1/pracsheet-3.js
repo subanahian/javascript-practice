@@ -1176,3 +1176,23 @@ function deepFlatten(arr) {
 console.log(deepFlatten([1, [2, [3, [4]], 5]]));
 
 // [1, 2, 3, 4, 5]
+
+//prob-39
+function secondLargest(arr) {
+  let largest = -Infinity;
+  let second = -Infinity;
+
+  for (let num of arr) {
+    if (num > largest) {
+      second = largest;
+      largest = num;
+    } else if (num > second && num !== largest) {
+      second = num;
+    }
+  }
+
+  return second === -Infinity ? null : second;
+}
+
+console.log(secondLargest([10, 20, 5, 8, 20]));
+// 10
