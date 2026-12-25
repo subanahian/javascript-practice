@@ -1247,3 +1247,53 @@ function maxProduct(nums) {
 
 console.log(maxProduct([2, 3, -2, 4])); // 6
 console.log(maxProduct([-2, 0, -1])); // 0
+
+//prob-39
+function canJump(nums) {
+  let farthest = 0;
+
+  for (let i = 0; i < nums.length; i++) {
+    if (i > farthest) return false;
+
+    farthest = Math.max(farthest, i + nums[i]);
+
+    if (farthest >= nums.length - 1) return true;
+  }
+
+  return true;
+}
+
+console.log(canJump([2, 3, 1, 1, 4])); // true
+console.log(canJump([3, 2, 1, 0, 4])); // false
+
+//prob-40
+function partition(s) {
+  let result = [];
+
+  function isPalindrome(str) {
+    return str === str.split("").reverse().join("");
+  }
+
+  function backtrack(start, current) {
+    if (start === s.length) {
+      result.push([...current]);
+      return;
+    }
+
+    for (let end = start + 1; end <= s.length; end++) {
+      let part = s.slice(start, end);
+
+      if (isPalindrome(part)) {
+        current.push(part);
+        backtrack(end, current);
+        current.pop();
+      }
+    }
+  }
+
+  backtrack(0, []);
+  return result;
+}
+
+console.log(partition("aab"));
+// [["a","a","b"], ["aa","b"]]
