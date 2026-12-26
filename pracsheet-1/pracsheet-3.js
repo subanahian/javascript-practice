@@ -1299,3 +1299,19 @@ console.log(partition("aab"));
 // [["a","a","b"], ["aa","b"]]
 
 //prob-41
+function pipe(...functions) {
+  return function (value) {
+    return functions.reduce(
+      (result, fn) => fn(result),
+      value
+    );
+  };
+}
+
+const add = x => x + 5;
+const multiply = x => x * 2;
+const subtract = x => x - 3;
+
+const calculate = pipe(add, multiply, subtract);
+
+console.log(calculate(10)); // 27
