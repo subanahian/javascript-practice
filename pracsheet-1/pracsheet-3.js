@@ -1301,17 +1301,46 @@ console.log(partition("aab"));
 //prob-41
 function pipe(...functions) {
   return function (value) {
-    return functions.reduce(
-      (result, fn) => fn(result),
-      value
-    );
+    return functions.reduce((result, fn) => fn(result), value);
   };
 }
 
-const add = x => x + 5;
-const multiply = x => x * 2;
-const subtract = x => x - 3;
+const add = (x) => x + 5;
+const multiply = (x) => x * 2;
+const subtract = (x) => x - 3;
 
 const calculate = pipe(add, multiply, subtract);
 
 console.log(calculate(10)); // 27
+
+//prob-42
+function partition(s) {
+  let result = [];
+
+  function isPalindrome(str) {
+    return str === str.split("").reverse().join("");
+  }
+
+  function backtrack(start, current) {
+    if (start === s.length) {
+      result.push([...current]);
+      return;
+    }
+
+    for (let end = start + 1; end <= s.length; end++) {
+      let part = s.slice(start, end);
+
+      if (isPalindrome(part)) {
+        current.push(part);
+        backtrack(end, current);
+        current.pop();
+      }
+    }
+  }
+
+  backtrack(0, []);
+  return result;
+}
+
+console.log(partition("aab"));
+// [["a","a","b"], ["aa","b"]]
