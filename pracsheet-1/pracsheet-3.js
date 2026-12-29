@@ -1376,3 +1376,22 @@ console.log(findMedianSortedArrays([1, 3], [2]));
 
 console.log(findMedianSortedArrays([1, 2], [3, 4]));
 // 2.5
+
+//prob-45
+function findDuplicates(nums) {
+  let seen = new Set();
+  let result = [];
+
+  for (let num of nums) {
+    if (seen.has(num)) {
+      result.push(num);
+    } else {
+      seen.add(num);
+    }
+  }
+
+  return result;
+}
+
+console.log(findDuplicates([1, 2, 3, 2, 4, 1]));
+// [2,1]
